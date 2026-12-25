@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>厳選分析 | 色違い厳選メモ</title>
+  <link rel="stylesheet" href="/public/shiny.css">
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <a class="brand" href="/shiny"><span class="brand-mark">✦</span> 色違い厳選メモ</a>
+      <nav class="top-nav"><a href="/shiny">← 厳選画面へ</a></nav>
+    </header>
+
+    <section class="hero stats-hero">
+      <h1>厳選の記録を見よう。</h1>
+      <p>何回遭遇して、何回目に色違いが出たかをまとめました。</p>
+      <div class="stats">
+        <div><strong><%= total %></strong><span>厳選回数</span></div>
+        <div><strong><%= shinyCount %></strong><span>色違いの数</span></div>
+        <div><strong><%= firstShiny ? '第' + firstShiny.id + '回' : '—' %></strong><span>最初の色違い</span></div>
+      </div>
+    </section>
+
+    <section class="chart-panel">
+      <div class="section-heading">
+        <div><h2>10回ごとの色違い数</h2></div>
+        <span class="count">1本＝10回分</span>
+      </div>
+      <% if (bins.length === 0) { %>
+        <div class="empty-state">遭遇すると、ここにグラフが表示されます。</div>
+      <% } else { %>
+        <div class="chart-scroll">
+          <div class="bar-chart">
+            <% for (const bin of bins) { %>
+              <div class="bar-column">
+                <span class="bar-value"><%= bin.shinyCount %></span>
+                <div class="bar-track"><span class="bar-fill <%= bin.shinyCount > 0 ? 'bar-fill-shiny' : '' %>" style="height:<%= bin.shinyCount === 0 ? 3 : Math.max(10, bin.shinyCount / maxBin * 100) %>%"></span></div>
+                <span class="bar-label"><%= bin.label %></span>
+              </div>
+            <% } %>
+          </div>
+        </div>
+      <% } %>
+    </section>
+
+    <section class="history-section shiny-hits-section">
+      <div class="section-heading"><div><h2>色違いが出た回</h2></div><span class="count"><%= hits.length %>回</span></div>
+      <% if (hits.length === 0) { %>
+        <div class="empty-state">まだ色違いは出ていません。次の厳選で出会えるかも？？</div>
+      <% } else { %>
+        <div class="hit-list">
+          <% for (const hit of hits) { %>
+            <a class="hit-card" href="/shiny/<%= hit.id %>">
+              <span class="hit-sparkle">✦</span>
+              <span class="hit-info"><strong>第<%= hit.id %>回</strong><small><%= hit.pokemon %> · <%= hit.date %></small></span>
+              <span class="hit-gap"><%= hit.gap === hit.id ? '初色違い' : '前回から ' + hit.gap + ' 回' %></span>
+            </a>
+          <% } %>
+        </div>
+      <% } %>
+    </section>
+  </main>
+</body>
+</html>

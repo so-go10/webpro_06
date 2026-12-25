@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= data.pokemon %>の厳選記録</title>
+  <link rel="stylesheet" href="/public/shiny.css">
+</head>
+<body>
+  <main class="page narrow">
+    <header class="topbar"><a class="brand" href="/shiny"><span class="brand-mark">✦</span> 色違い厳選メモ</a></header>
+    <a class="back-link" href="/shiny">← 厳選履歴に戻る</a>
+    <article class="detail-panel">
+      <p class="eyebrow">第<%= data.id %>回の記録</p>
+      <h1><%= data.pokemon %></h1>
+      <p class="large-result <%= data.result === '色違い' ? 'text-shiny' : '' %>"><%= data.result === '色違い' ? '✦ 色違い！' : '通常' %></p>
+      <dl class="detail-list">
+        <div><dt>記録番号</dt><dd><%= data.id %></dd></div>
+        <div><dt>ポケモン</dt><dd><%= data.pokemon %></dd></div>
+        <div><dt>結果</dt><dd><%= data.result %></dd></div>
+        <div><dt>厳選日時</dt><dd><%= data.date %></dd></div>
+      </dl>
+      <div class="actions">
+        <a class="button" href="/shiny/<%= data.id %>/edit">編集する</a>
+        <form action="/shiny/<%= data.id %>/delete" method="post" onsubmit="return confirm('この記録を削除しますか？')"><button class="button button-danger" type="submit">削除</button></form>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

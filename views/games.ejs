@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ゲーム記録</title>
+  <link rel="stylesheet" href="/public/games.css">
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <a class="brand" href="/games"><span class="brand-mark">🎮</span> 遊んだゲーム記録</a>
+      <nav><a href="/shiny">色違い厳選へ</a><a class="button" href="/games/new">＋ 記録を追加</a></nav>
+    </header>
+    <section class="hero">
+      <p class="eyebrow">MY GAME NOTES</p>
+      <h1>遊んだゲームを記録しよう。</h1>
+      <p>タイトルと機種、ひとこと感想を残せます。</p>
+      <div class="total"><strong><%= data.length %></strong><span>件の記録</span></div>
+    </section>
+    <section class="records">
+      <div class="section-heading"><h2>ゲーム一覧</h2><span><%= data.length %>件</span></div>
+      <% if (data.length === 0) { %>
+        <div class="empty"><h3>記録はまだありません</h3><p>最初に遊んだゲームを追加してみましょう。</p><a class="button" href="/games/new">ゲームを記録する</a></div>
+      <% } else { %>
+        <div class="record-list">
+          <% for (const row of data) { %>
+            <article class="record-card">
+              <div class="record-info"><span class="game-icon">🎮</span><div><h3><a href="/games/<%= row.id %>"><%= row.title %></a></h3><p><%= row.platform %> ・ <%= row.date %></p><p class="impression"><%= row.impression || '感想はまだありません' %></p></div></div>
+              <div class="actions"><a href="/games/<%= row.id %>/edit">編集</a><a href="/games/<%= row.id %>">詳細 →</a></div>
+            </article>
+          <% } %>
+        </div>
+      <% } %>
+    </section>
+    <footer>遊んだゲームの記録</footer>
+  </main>
+</body>
+</html>

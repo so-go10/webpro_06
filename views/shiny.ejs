@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>色違い厳選ノート</title>
+  <link rel="stylesheet" href="/public/shiny.css">
+</head>
+<body>
+  <main class="page">
+    <header class="topbar"><a class="brand" href="/shiny"><span class="brand-mark">✦</span> 色違い厳選ノート</a><nav class="top-nav"><a href="/shiny/stats">厳選分析を見る →</a></nav></header>
+    <section class="hero">
+      <h1>色違いを厳選しよう。</h1>
+      <p>出会うまで、1回ずつ厳選。</p>
+      <div class="stats">
+        <div><strong><%= total %></strong><span>厳選回数</span></div>
+        <div><strong><%= shinyCount %></strong><span>色違い</span></div>
+        <div><strong><%= observedRate.toFixed(2) %>%</strong><span>今回の記録上の色違い率</span></div>
+      </div>
+    </section>
+    <section class="log-panel">
+      <h2>厳選するポケモン</h2>
+      <form action="/shiny" method="post" class="encounter-form">
+        <label for="pokemon">ポケモン名</label>
+        <input id="pokemon" name="pokemon" type="text" maxlength="40" required value="<%= lastPokemon %>" placeholder="例：ピカチュウ">
+        <button class="button draw-button" type="submit">1回厳選する</button>
+      </form>
+    </section>
+    <% if (latestDraw) { %>
+      <section class="draw-result <%= latestDraw.result === '色違い' ? 'draw-shiny' : 'draw-normal' %>">
+        <p class="eyebrow">第<%= latestDraw.id %>回目の結果</p>
+        <h2><%= latestDraw.pokemon %></h2>
+        <p class="draw-result-text"><%= latestDraw.result === '色違い' ? '✦ 色違い！大当たり！' : '通常のポケモン' %></p>
+      </section>
+    <% } %>
+    <section class="history-section">
+      <div class="section-heading"><div><h2>厳選履歴</h2></div><span class="count"><%= total %>件</span></div>
+      <% if (data.length === 0) { %>
+        <div class="empty-state"><span>✧</span><h3>厳選を始めよう</h3><p>ポケモンを選んで、1回厳選してみましょう。</p></div>
+      <% } else { %>
+        <div class="history-list">
+          <% for (const row of data) { %>
+            <article class="history-card">
+              <div class="history-main">
+                <span class="result-badge <%= row.result === '色違い' ? 'badge-shiny' : 'badge-normal' %>" aria-label="<%= row.result %>"><%= row.result === '色違い' ? '✦' : '通常' %></span>
+                <div><h3><a href="/shiny/<%= row.id %>"><%= row.pokemon %></a></h3><p><%= row.date %></p></div>
+              </div>
+              <div class="history-actions"><a href="/shiny/<%= row.id %>/edit">編集</a><a href="/shiny/<%= row.id %>">詳細 →</a></div>
+            </article>
+          <% } %>
+        </div>
+      <% } %>
+    </section>
+    <footer>厳選回数と色違いの記録</footer>
+  </main>
+</body>
+</html>
