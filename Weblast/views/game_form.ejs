@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= heading %> | ゲーム感想ノート</title>
+  <link rel="stylesheet" href="/public/game.css">
+</head>
+<body>
+  <main class="page narrow">
+    <header class="topbar"><a class="brand" href="/game"><span class="brand-mark">G</span> ゲーム感想ノート</a></header>
+    <a class="back-link" href="/game">← 一覧に戻る</a>
+    <section class="form-panel">
+      <p class="eyebrow">GAME NOTE</p><h1><%= heading %></h1>
+      <form action="<%= action %>" method="post" class="game-form">
+        <label for="title">ゲーム名<input id="title" name="title" type="text" maxlength="60" required value="<%= data.title %>" placeholder="例：時のオカリナリメイク"></label>
+        <label for="platform">遊んだ機種<input id="platform" name="platform" type="text" maxlength="40" required value="<%= data.platform %>" placeholder="例：Nintendo Switch"></label>
+        <label for="impression">感想<textarea id="impression" name="impression" maxlength="300" rows="7" placeholder="印象に残ったところなど"><%= data.impression %></textarea><small>300文字まで</small></label>
+        <div class="form-actions"><button class="button" type="submit"><%= buttonText %></button><a class="button button-light" href="/game">キャンセル</a></div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

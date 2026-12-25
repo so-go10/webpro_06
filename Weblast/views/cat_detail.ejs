@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= data.catName %>の記録 | かぐらとあずきの記録</title>
+  <link rel="stylesheet" href="/public/cat.css">
+</head>
+<body>
+  <main class="page narrow">
+    <header class="topbar"><a class="brand" href="/cat"><span class="brand-mark">🐾</span> かぐらとあずきの記録</a></header>
+    <a class="back-link" href="/cat">← 一覧に戻る</a>
+    <section class="detail-panel">
+      <div class="detail-heading"><img src="<%= cat.image %>" alt="<%= cat.name %>の写真"><div><p class="eyebrow">CAT CARE LOG</p><h1><%= data.catName %>の<%= data.type %>記録</h1></div></div>
+      <dl class="detail-list">
+        <div><dt>日付</dt><dd><%= data.date %></dd></div>
+        <% if (data.type === "ご飯") { %>
+          <div><dt>ご飯の種類</dt><dd><%= data.foodName %></dd></div>
+          <div><dt>量</dt><dd><%= data.amountGrams %> g</dd></div>
+        <% } else { %>
+          <div><dt>体重</dt><dd><%= data.weightKg %> kg</dd></div>
+        <% } %>
+        <div><dt>メモ</dt><dd><%= data.note || "なし" %></dd></div>
+      </dl>
+      <div class="actions"><a class="button" href="/cat/<%= data.id %>/edit">編集する</a><form action="/cat/<%= data.id %>/delete" method="post" onsubmit="return confirm('この記録を削除しますか？')"><button class="button button-danger" type="submit">削除</button></form></div>
+    </section>
+  </main>
+</body>
+</html>

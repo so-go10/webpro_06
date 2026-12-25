@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>厳選記録の編集</title>
+  <link rel="stylesheet" href="/public/iro.css">
+</head>
+<body>
+  <main class="page narrow">
+    <header class="topbar"><a class="brand" href="/iro"><span class="brand-mark">✦</span> 色違い厳選ノート</a></header>
+    <a class="back-link" href="/iro/<%= data.id %>">← 詳細に戻る</a>
+    <section class="log-panel">
+      <p class="eyebrow">第<%= data.id %>回の記録を編集</p>
+      <h1>記録を編集</h1>
+      <form action="/iro/<%= data.id %>/update" method="post" class="edit-form">
+        <label for="pokemon">ポケモン名</label>
+        <input id="pokemon" name="pokemon" type="text" maxlength="40" required value="<%= data.pokemon %>">
+        <label for="result">結果</label>
+        <select id="result" name="result"><option value="通常" <%= data.result === '通常' ? 'selected' : '' %>>通常</option><option value="色違い" <%= data.result === '色違い' ? 'selected' : '' %>>色違い</option></select>
+        <button class="button" type="submit">変更を保存</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

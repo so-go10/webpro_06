@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= heading %> | かぐらとあずきの記録</title>
+  <link rel="stylesheet" href="/public/cat.css">
+</head>
+<body>
+  <main class="page narrow">
+    <header class="topbar"><a class="brand" href="/cat"><span class="brand-mark">🐾</span> かぐらとあずきの記録</a></header>
+    <a class="back-link" href="/cat">← 一覧に戻る</a>
+    <section class="form-panel">
+      <p class="eyebrow">CAT CARE LOG</p><h1><%= heading %></h1>
+      <form action="<%= action %>" method="post" class="cat-form">
+        <label for="catName">猫の名前
+          <select id="catName" name="catName" required>
+            <option value="かぐら" <%= data.catName === "かぐら" ? "selected" : "" %>>かぐら</option>
+            <option value="あずき" <%= data.catName === "あずき" ? "selected" : "" %>>あずき</option>
+          </select>
+        </label>
+        <label for="type">記録の種類
+          <select id="type" name="type" required>
+            <option value="ご飯" <%= data.type === "ご飯" ? "selected" : "" %>>ご飯</option>
+            <option value="体重" <%= data.type === "体重" ? "selected" : "" %>>体重</option>
+          </select>
+        </label>
+        <label for="date">日付<input id="date" name="date" type="date" required value="<%= data.date %>"></label>
+        <div class="food-fields <%= data.type === "体重" ? "is-hidden" : "" %>">
+          <label for="foodName">ご飯の種類<input id="foodName" name="foodName" type="text" maxlength="60" value="<%= data.foodName || "" %>" placeholder="例：ドライフード"></label>
+          <label for="amountGrams">量（g）<input id="amountGrams" name="amountGrams" type="number" min="1" max="10000" step="1" value="<%= data.amountGrams || "" %>" placeholder="例：45"></label>
+        </div>
+        <div class="weight-fields <%= data.type === "ご飯" ? "is-hidden" : "" %>">
+          <label for="weightKg">体重（kg）<input id="weightKg" name="weightKg" type="number" min="0.1" max="100" step="0.01" value="<%= data.weightKg || "" %>" placeholder="例：4.25"></label>
+        </div>
+        <label for="note">メモ<textarea id="note" name="note" maxlength="200" rows="4" placeholder="気づいたことなど"><%= data.note || "" %></textarea></label>
+        <div class="form-actions"><button class="button" type="submit"><%= buttonText %></button><a class="button button-light" href="/cat">キャンセル</a></div>
+      </form>
+    </section>
+  </main>
+  <script>
+    "use strict";
+    const typeSelect = document.querySelector("#type");
+    const foodFields = document.querySelector(".food-fields");
+    const weightFields = document.querySelector(".weight-fields");
+    const foodInputs = foodFields.querySelectorAll("input");
+    const weightInput = weightFields.querySelector("input");
+    function updateFields() {
+      const isWeight = typeSelect.value === "体重";
+      foodFields.classList.toggle("is-hidden", isWeight);
+      weightFields.classList.toggle("is-hidden", !isWeight);
+      foodInputs.forEach((input) => { input.required = !isWeight; });
+      weightInput.required = isWeight;
+    }
+    typeSelect.addEventListener("change", updateFields);
+    updateFields();
+  </script>
+</body>
+</html>

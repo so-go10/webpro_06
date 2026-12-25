@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>かぐらとあずきの記録</title>
+  <link rel="stylesheet" href="/public/cat.css">
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <a class="brand" href="/cat"><span class="brand-mark">🐾</span> かぐらとあずきの記録</a>
+      <a class="button" href="/cat/new">＋ 記録を追加</a>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">CAT CARE LOG</p>
+      <h1>ご飯と体重を記録しよう。</h1>
+      <p>かぐらとあずきの日々の記録をまとめて見られます。</p>
+    </section>
+
+    <section class="profiles">
+      <% for (const cat of cats) { %>
+        <% const latestWeight = records.find((row) => row.catName === cat.name && row.type === "体重"); %>
+        <article class="profile-card">
+          <img src="<%= cat.image %>" alt="<%= cat.name %>の写真">
+          <div><h2><%= cat.name %></h2><p><%= latestWeight ? "最新の体重 " + latestWeight.weightKg + " kg（" + latestWeight.date + "）" : "体重の記録はまだありません" %></p></div>
+        </article>
+      <% } %>
+    </section>
+
+    <section class="history-section">
+      <div class="section-heading"><h2>記録一覧</h2><span class="count"><%= records.length %>件</span></div>
+      <% if (records.length === 0) { %>
+        <div class="empty-state">まだ記録がありません。「記録を追加」から始められます。</div>
+      <% } else { %>
+        <div class="record-list">
+          <% for (const row of records) { %>
+            <article class="record-card">
+              <a class="record-main" href="/cat/<%= row.id %>">
+                <span class="type-mark <%= row.type === "体重" ? "weight-mark" : "food-mark" %>"><%= row.type === "体重" ? "体重" : "ご飯" %></span>
+                <span class="record-copy"><strong><%= row.catName %></strong><small><%= row.date %></small><span><%= row.type === "ご飯" ? row.foodName + " ・ " + row.amountGrams + " g" : row.weightKg + " kg" %></span></span>
+              </a>
+              <div class="card-actions"><a href="/cat/<%= row.id %>/edit">編集</a><a href="/cat/<%= row.id %>">詳細 →</a></div>
+            </article>
+          <% } %>
+        </div>
+      <% } %>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "weblast",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Web programming final project",
+  "main": "app10.js",
+  "scripts": {
+    "start": "node app10.js"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.21.2"
+  }
+}

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= data.title %> | ゲーム感想ノート</title>
+  <link rel="stylesheet" href="/public/game.css">
+</head>
+<body>
+  <main class="page narrow">
+    <header class="topbar"><a class="brand" href="/game"><span class="brand-mark">G</span> ゲーム感想ノート</a></header>
+    <a class="back-link" href="/game">← 一覧に戻る</a>
+    <section class="detail-panel">
+      <p class="eyebrow">GAME DETAIL</p><h1><%= data.title %></h1>
+      <dl class="detail-list">
+        <div><dt>遊んだ機種</dt><dd><%= data.platform %></dd></div>
+        <div><dt>記録日時</dt><dd><%= data.date %></dd></div>
+        <div><dt>感想</dt><dd><%= data.impression || "感想はまだありません。編集から追加できます。" %></dd></div>
+      </dl>
+      <div class="actions"><a class="button" href="/game/<%= data.id %>/edit">編集する</a><form action="/game/<%= data.id %>/delete" method="post" onsubmit="return confirm('このゲーム記録を削除しますか？')"><button class="button button-danger" type="submit">削除</button></form></div>
+    </section>
+  </main>
+</body>
+</html>
