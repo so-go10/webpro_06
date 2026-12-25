@@ -36,7 +36,8 @@ node app10.js
 
 - [利用者向け](Weblast/user_spec.md)
 - [管理者向け](Weblast/adm_spec.md)
-- 開発者向け：[色違い厳選](Weblast/dev_spec_iro.md)・[ゲーム感想](Weblast/dev_spec_game.md)・[猫の記録](Weblast/dev_spec_cat.md)
+- [開発者向け](Weblast/spec.md)
+- [色違い厳選](Weblast/dev_spec_iro.md)・[ゲーム感想](Weblast/dev_spec_game.md)・[猫の記録](Weblast/dev_spec_cat.md)
 
 ## データについて
 
