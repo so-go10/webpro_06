@@ -73,10 +73,10 @@ int main() {
 別のMarkdownファイルなどにリンクを付けることもできる．その場合，上記のURLの部分にファイル名を書いておく．使用例と出力を以下に示す．
 
 ```html
-READMEへの[リンク](README.md)
+READMEへの[リンク](../README.md)
 ```
 
-READMEへの[リンク](README.md)
+READMEへの[リンク](../README.md)
 
 ### 画像の表示
 
