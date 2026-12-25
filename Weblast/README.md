@@ -4,7 +4,7 @@ Webプログラミングの最終課題として、Expressを使った3つの記
 
 24G1027 江戸颯冴
 
-ソースコード：
+ソースコード：[GitHubリポジトリ](https://github.com/so-go10/webpro_06) ／ [Weblastフォルダ](https://github.com/so-go10/webpro_06/tree/main/Weblast)
 
 ## システム
 
