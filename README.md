@@ -36,12 +36,12 @@ node app10.js
 
 - [利用者向け](Weblast/user_spec.md)
 - [管理者向け](Weblast/adm_spec.md)
-- [開発者向け](Weblast/spec.md)
-- [色違い厳選](Weblast/dev_spec_iro.md)・[ゲーム感想](Weblast/dev_spec_game.md)・[猫の記録](Weblast/dev_spec_cat.md)
+- [開発者向け仕様書の一覧](Weblast/spec.md)
+  - [色違い厳選](Weblast/dev_spec_iro.md)・[ゲーム感想](Weblast/dev_spec_game.md)・[猫の記録](Weblast/dev_spec_cat.md)
 
 ## データについて
 
-記録は `Weblast/app10.js` 内の配列に保存しています。データベースは使用していません。サーバーを再起動すると、追加・変更した記録は消えます。
+記録は `Weblast/app10.js` 内の配列で管理しており、データベースには保存していません。そのため、サーバーを再起動すると、色違い厳選と猫の記録は初期状態に戻り、ゲーム感想は最初のサンプル記録に戻ります。
 
 ## 開発時のAI利用
 
